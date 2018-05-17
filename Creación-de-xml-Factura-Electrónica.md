@@ -1,0 +1,118 @@
+### Creación de xml Factura Electrónica
+
+Para generar un XML de Factura electrónica se requieren varios datos, yo dejare aquí abajo los datos que voy a usar, todos son requeridos asi, que no omitan ninguno.
+
+Los Datos son:
+
+w:genXML
+
+r:gen\_xml\_fe
+
+clave:50613051800070232071700100001011522773408107756348
+
+consecutivo:00100001011522773408
+
+fecha\_emision:2018-05-13T15:30:00-06:00
+
+emisor\_nombre:Walner Borbon
+
+emisor\_tipo\_indetif:01
+
+emisor\_num\_identif:702320717
+
+nombre\_comercial:Walner Borbon
+
+emisor\_provincia:6
+
+emisor\_canton:02
+
+emisor\_distrito:03
+
+emisor\_barrio:01
+
+emisor\_otras\_senas:Frente a la escuela
+
+emisor\_cod\_pais\_tel:506
+
+emisor\_tel:64206205
+
+emisor\_cod\_pais\_fax:506
+
+emisor\_fax:00000000
+
+emisor\_email:walner1borbon@gmail.com
+
+receptor\_nombre:Julian Subiros
+
+receptor\_tipo\_identif:01
+
+receptor\_num\_identif:114480790
+
+receptor\_provincia:6
+
+receptor\_canton:02
+
+receptor\_distrito:03
+
+receptor\_barrio:01
+
+receptor\_cod\_pais\_tel:506
+
+receptor\_tel:84922891
+
+receptor\_cod\_pais\_fax:506
+
+receptor\_fax:00000000
+
+receptor\_email:julisubiros@hotmail.com
+
+condicion\_venta:01
+
+plazo\_credito:0
+
+medio\_pago:01
+
+cod\_moneda:CRC
+
+tipo\_cambio:564.48
+
+total\_serv\_gravados:0
+
+total\_serv\_exentos:200000
+
+total\_merc\_gravada:0
+
+total\_merc\_exenta:0
+
+total\_gravados:0
+
+total\_exentos:200000
+
+total\_ventas:200000
+
+total\_descuentos:0
+
+total\_ventas\_neta:200000
+
+total\_impuestos:0
+
+total\_comprobante:200000
+
+otros:Muchas gracias
+
+detalles:{&quot;1&quot;:[&quot;1&quot;, &quot;Sp&quot;, &quot;Honorarios&quot;, &quot;100000&quot;, &quot;100000&quot;, &quot;100000&quot;, &quot;100000&quot;], &quot;2&quot;:[&quot;1&quot;, &quot;Sp&quot;, &quot;Honorarios&quot;, &quot;100000&quot;, &quot;100000&quot;, &quot;100000&quot;, &quot;100000&quot;]}
+
+
+
+El campo detalle debe enviarse con la siguiente estructura detalles:{&quot; NumeroLinea&quot;:[&quot;Cantidad&quot;, &quot; UnidadMedida&quot;, &quot;Detalle&quot;, &quot;PrecioUnitario&quot;, &quot;MontoTotal&quot;, &quot;SubTotal&quot;, &quot;MontoTotalLinea&quot;]}
+
+![](https://preview.ibb.co/hDe2Jy/22.png)
+![](https://preview.ibb.co/mLL9yy/23.png)
+![](https://preview.ibb.co/hNvbdy/24.png)
+
+
+La respuesta del API será clave y xml, pero ese xml esta sin firmar y en base64
+
+Por lo que deberá luego ser firmado.
+
+![](https://preview.ibb.co/gaePWJ/25.png)
