@@ -1,0 +1,1 @@
+[Documentación Oficial del Ministerio de Hacienda](http://www.hacienda.go.cr/contenido/14350-factura-electronica)
