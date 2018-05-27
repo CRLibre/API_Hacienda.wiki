@@ -1,8 +1,13 @@
+<!--
+En formato Mediawiki por la facilidad de los enlaces
+Ver: https://help.github.com/articles/adding-links-to-wikis/
 
+Gracias de antemano por venir a mejorar la documentación de CRLibre
+
+-->
 * Iniciando con el API
 ** [[Primera petición al API]]
 ** [[Uso de Módulos del API]]
 ** [[Creación de Usuario]]
 ** [[Login y Logout del API]]
 
-__TOC__
