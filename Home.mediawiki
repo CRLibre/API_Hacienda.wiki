@@ -20,6 +20,8 @@ Este es un trabajo colaborativo en el cual múltiples individuos y organizacione
 ** [[Instalación]]
 
 == Primeros Pasos ==
+* [[Primera petición al API]]
+* [[Uso de Módulos del API]]
 * [[Creación de Usuario]]
 * [[Login y Logout del API]]
 
@@ -41,3 +43,5 @@ Este es un trabajo colaborativo en el cual múltiples individuos y organizacione
 * Envió a Hacienda del xml de Factura Electrónica, Notas de Crédito, Notas de Debito
 * Envió a Hacienda del xml de Mensaje Aceptación (Aceptación total, Parcialmente y Rechazo)
 * Consulta de estado de los comprobantes
+
+''Invitación a colaborar: Corregir enlaces y formato de documentación''
