@@ -3,4 +3,4 @@
 ** [[Primera petición al API]]
 ** [[Uso de Módulos del API]]
 ** [[Creación de Usuario]]
-** [[Loging & LogOut del API]]
+** [[Login y Logout del API]]
