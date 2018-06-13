@@ -1,4 +1,6 @@
-### Envió a Hacienda del xml de Mensaje Aceptación (Aceptación total, Parcialmente y Rechazo)
+# ## ### 
+***
+### Envío a Hacienda del xml de Mensaje Aceptación (Aceptación total, Parcialmente y Rechazo)
 
 ### Comprobación de documentos
 
@@ -14,7 +16,7 @@ r:consultarCom
 
 clave:   La clave del documento a consultar
 
-token:  un token valido para hacer la consulta
+token:  un token válido para hacer la consulta
 
 ![](https://preview.ibb.co/fEu2Jy/37.png)
 
