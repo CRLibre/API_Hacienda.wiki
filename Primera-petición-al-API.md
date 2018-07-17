@@ -34,8 +34,8 @@ curl -w '\n' -X GET --url "https://api-demo.crlibre.org/api.php?w=ejemplo&r=hola
 ```bash
 $ curl --request POST \
   --url https://api-demo.crlibre.org/api.php \
-  --header 'Content-Type: application/x-www-form-urlencoded' \
-  --data 'w=ejemplo&r=hola'
+  --header "Content-Type: application/x-www-form-urlencoded" \
+  --data "w=ejemplo&r=hola"
 {"resp":"hola :)"}
 ```
 
