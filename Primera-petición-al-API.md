@@ -43,8 +43,8 @@ $ curl --request POST \
 ```bash
 wget --quiet \
   --method POST \
-  --header 'Content-Type: application/x-www-form-urlencoded' \
-  --body-data 'w=ejemplo&r=hola' \
+  --header "Content-Type: application/x-www-form-urlencoded" \
+  --body-data "w=ejemplo&r=hola" \
   --output-document - \
   https://api-demo.crlibre.org/api.php
 ```
