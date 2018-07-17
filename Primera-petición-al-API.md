@@ -27,7 +27,7 @@ Esto nos va a retornar un saludo desde el módulo `hola` :)
 ## Desde línea de comandos
 * GET usando curl
 ```bash
-curl -w '\n' -X GET --url 'https://api-demo.crlibre.org/api.php?w=ejemplo&r=hola'
+curl -w '\n' -X GET --url "https://api-demo.crlibre.org/api.php?w=ejemplo&r=hola"
 ```
 
 * POST usando curl
