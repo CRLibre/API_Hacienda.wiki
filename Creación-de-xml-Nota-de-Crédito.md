@@ -1,6 +1,6 @@
-### Creación de xml Factura Electrónica
+### Creación de xml Nota de Crédito
 
-Para generar un XML de Factura electrónica se requieren varios datos, yo dejare aquí abajo los datos que voy a usar, todos son requeridos asi, que no omitan ninguno.
+Para generar un XML de Nota de Crédito se requieren varios datos, yo dejare aquí abajo los datos que voy a usar, todos son requeridos asi, que no omitan ninguno.
 
 Los Datos son:
 
