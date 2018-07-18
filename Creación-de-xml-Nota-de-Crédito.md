@@ -1,1 +1,86 @@
-TODO
+### Creación de xml Factura Electrónica
+
+Para generar un XML de Factura electrónica se requieren varios datos, yo dejare aquí abajo los datos que voy a usar, todos son requeridos asi, que no omitan ninguno.
+
+Los Datos son:
+
+* w:genXML
+* r:gen\_xml\_nc
+* clave:50613051800070232071700100001011522773408107756348
+* consecutivo:00100001011522773408
+* fecha\_emision:2018-05-13T15:30:00-06:00
+* emisor\_nombre:Walner Borbon
+* emisor\_tipo\_indetif:01
+* emisor\_num\_identif:702320717
+* nombre\_comercial:Walner Borbon
+* emisor\_provincia:6
+* emisor\_canton:02
+* emisor\_distrito:03
+* emisor\_barrio:01
+* emisor\_otras\_senas:Frente a la escuela
+* emisor\_cod\_pais\_tel:506
+* emisor\_tel:64206205
+* emisor\_cod\_pais\_fax:506
+* emisor\_fax:00000000
+* emisor\_email:walner1borbon@gmail.com
+* receptor\_nombre:Julian Subiros
+* receptor\_tipo\_identif:01
+* receptor\_num\_identif:114480790
+* receptor\_provincia:6
+* receptor\_canton:02
+* receptor\_distrito:03
+* receptor\_barrio:01
+* receptor\_cod\_pais\_tel:506
+* receptor\_tel:84922891
+* receptor\_cod\_pais\_fax:506
+* receptor\_fax:00000000
+* receptor\_email:julisubiros@hotmail.com
+* condicion\_venta:01
+* plazo\_credito:0
+* medio\_pago:01
+* cod\_moneda:CRC
+* tipo\_cambio:564.48
+* total\_serv\_gravados:0
+* total\_serv\_exentos:200000
+* total\_merc\_gravada:0
+* total\_merc\_exenta:0
+* total\_gravados:0
+* total\_exentos:200000
+* total\_ventas:200000
+* total\_descuentos:0
+* total\_ventas\_neta:200000
+* total\_impuestos:0
+* total\_comprobante:200000
+* otros:Muchas gracias
+
+TODO faltar verificar en esta documentacion si estos son los valores 
+
+* infoRefeTipoDoc:FE
+* infoRefeNumero:00100001011522773408
+* infoRefeFechaEmision:2018-05-13T15:30:00-06:00
+* infoRefeCodigo:01
+* infoRefeRazon:702320717
+
+detalles:{&quot;1&quot;:[&quot;1&quot;, &quot;Sp&quot;, &quot;Honorarios&quot;, &quot;100000&quot;, &quot;100000&quot;, &quot;100000&quot;, &quot;100000&quot;], &quot;2&quot;:[&quot;1&quot;, &quot;Sp&quot;, &quot;Honorarios&quot;, &quot;100000&quot;, &quot;100000&quot;, &quot;100000&quot;, &quot;100000&quot;]}
+
+
+
+El campo detalle debe enviarse con la siguiente estructura detalles:{&quot; NumeroLinea&quot;:[&quot;Cantidad&quot;, &quot; UnidadMedida&quot;, &quot;Detalle&quot;, &quot;PrecioUnitario&quot;, &quot;MontoTotal&quot;, &quot;SubTotal&quot;, &quot;MontoTotalLinea&quot;]}
+
+![](https://preview.ibb.co/hDe2Jy/22.png)
+![](https://preview.ibb.co/mLL9yy/23.png)
+![](https://preview.ibb.co/hNvbdy/24.png)
+
+LLamada Get:
+
+https://api-demo.crlibre.org/api.php?w=genXML&r=gen_xml_nc&clave=50613051800070232071700100001011522773408107756348&consecutivo=00100001011522773408&fecha_emision=2018-05-13T15:30:00-06:00&emisor_nombre=Walner%20Borbon&emisor_tipo_indetif=01&emisor_num_identif=702320717&nombre_comercial=Walner%20Borbon&emisor_provincia=6&emisor_canton=02&emisor_distrito=03&emisor_barrio=01&emisor_otras_senas=Frente%20a%20la%20escuela&emisor_cod_pais_tel=506&emisor_tel=64206205&emisor_cod_pais_fax=506&emisor_fax=00000000&emisor_email=walner1borbon@gmail.com&receptor_nombre=Julian%20Subiros&receptor_tipo_identif=01&receptor_num_identif=114480790&receptor_provincia=6&receptor_canton=02&receptor_distrito=03&receptor_barrio=01&receptor_cod_pais_tel=506&receptor_tel=84922891&receptor_cod_pais_fax=506&receptor_fax=00000000&receptor_email=julisubiros@hotmail.com&condicion_venta=01&plazo_credito=0&medio_pago=01&cod_moneda=CRC&tipo_cambio=564.48&total_serv_gravados=0&total_serv_exentos=200000&total_merc_gravada=0&total_merc_exenta=0&total_gravados=0&total_exentos=200000&total_ventas=200000&total_descuentos=0&total_ventas_neta=200000&total_impuestos=0&total_comprobante=200000&otros=Muchas%20gracias&infoRefeTipoDoc=FE&infoRefeNumero=00100001011522773408&infoRefeFechaEmision=2018-05-13T15:30:00-06:00&infoRefeCodigo=01&infoRefeRazon=702320717&detalles={\%221\%22:[\%221\%22,%20\%22Sp\%22,%20\%22Honorarios\%22,%20\%22100000\%22,%20\%22100000\%22,%20\%22100000\%22,%20\%22100000\%22],%20\%222\%22:[\%221\%22,%20\%22Sp\%22,%20\%22Honorarios\%22,%20\%22100000\%22,%20\%22100000\%22,%20\%22100000\%22,%20\%22100000\%22]}
+
+Llamada POST:
+
+curl --request POST  --url https://api-demo.crlibre.org/api.php   --header "Content-Type: application/x-www-form-urlencoded"   --data "w=genXML&r=gen_xml_nc&clave=50613051800070232071700100001011522773408107756348&consecutivo=00100001011522773408&fecha_emision=2018-05-13T15:30:00-06:00&emisor_nombre=Walner Borbon&emisor_tipo_indetif=01&emisor_num_identif=702320717&nombre_comercial=Walner Borbon&emisor_provincia=6&emisor_canton=02&emisor_distrito=03&emisor_barrio=01&emisor_otras_senas=Frente a la escuela&emisor_cod_pais_tel=506&emisor_tel=64206205&emisor_cod_pais_fax=506&emisor_fax=00000000&emisor_email=walner1borbon@gmail.com&receptor_nombre=Julian Subiros&receptor_tipo_identif=01&receptor_num_identif=114480790&receptor_provincia=6&receptor_canton=02&receptor_distrito=03&receptor_barrio=01&receptor_cod_pais_tel=506&receptor_tel=84922891&receptor_cod_pais_fax=506&receptor_fax=00000000&receptor_email=julisubiros@hotmail.com&condicion_venta=01&plazo_credito=0&medio_pago=01&cod_moneda=CRC&tipo_cambio=564.48&total_serv_gravados=0&total_serv_exentos=200000&total_merc_gravada=0&total_merc_exenta=0&total_gravados=0&total_exentos=200000&total_ventas=200000&total_descuentos=0&total_ventas_neta=200000&total_impuestos=0&total_comprobante=200000&otros=Muchas gracias&infoRefeTipoDoc=FE&infoRefeNumero=00100001011522773408&infoRefeFechaEmision=2018-05-13T15:30:00-06:00&infoRefeCodigo=01&infoRefeRazon=702320717&detalles={\"1\":[\"1\", \"Sp\", \"Honorarios\", \"100000\", \"100000\", \"100000\", \"100000\"], \"2\":[\"1\", \"Sp\", \"Honorarios\", \"100000\", \"100000\", \"100000\", \"100000\"]}"
+
+La respuesta del API será clave y xml, pero ese xml esta sin firmar y en base64
+
+Por lo que deberá luego ser firmado.
+
+![](https://preview.ibb.co/gaePWJ/25.png)
