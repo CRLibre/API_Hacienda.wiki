@@ -53,11 +53,11 @@ Los Datos son:
 * total\_comprobante:200000
 * otros:Muchas gracias
 
-detalles:{&quot;1&quot;:[&quot;1&quot;, &quot;Sp&quot;, &quot;Honorarios&quot;, &quot;100000&quot;, &quot;100000&quot;, &quot;100000&quot;, &quot;100000&quot;], &quot;2&quot;:[&quot;1&quot;, &quot;Sp&quot;, &quot;Honorarios&quot;, &quot;100000&quot;, &quot;100000&quot;, &quot;100000&quot;, &quot;100000&quot;]}
+detalles={&quot;1&quot;: {&quot;cantidad&quot;:&quot;1&quot;,&quot;unidadMedida&quot;:&quot;Sp&quot;,&quot;detalle&quot;:&quot;Impresora&quot;,&quot;precioUnitario&quot;:&quot;10000&quot;,&quot;montoTotal&quot;:&quot;10000&quot;,&quot;subtotal&quot;:&quot;9900&quot;,&quot;montoTotalLinea&quot;:&quot;9900&quot;,&quot;montoDescuento&quot;:&quot;100&quot;,&quot;naturalezaDescuento&quot;:&quot;Pronto pago\&quot;},
+&quot;2&quot;:{&quot;cantidad&quot;:&quot;1&quot;,&quot;unidadMedida&quot;:&quot;Unid&quot;,&quot;detalle&quot;:&quot;producto&quot;,&quot;precioUnitario&quot;: &quot;10000&quot;,&quot;montoTotal&quot;:&quot;10000&quot;,&quot;subtotal&quot;:&quot;10000&quot;,&quot;montoTotalLinea&quot;:&quot;11170&quot;,&quot;impuesto&quot;:{&quot;1&quot;: {&quot;codigo&quot;:&quot;01&quot;,&quot;tarifa&quot;:&quot;11.7&quot;,&quot;monto&quot;:&quot;1170&quot;}}}}
 
 
 
-El campo detalle debe enviarse con la siguiente estructura detalles:{&quot; NumeroLinea&quot;:[&quot;Cantidad&quot;, &quot; UnidadMedida&quot;, &quot;Detalle&quot;, &quot;PrecioUnitario&quot;, &quot;MontoTotal&quot;, &quot;SubTotal&quot;, &quot;MontoTotalLinea&quot;]}
 
 ![](https://preview.ibb.co/hDe2Jy/22.png)
 ![](https://preview.ibb.co/mLL9yy/23.png)
