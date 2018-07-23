@@ -40,7 +40,7 @@ Para enviar a creación de la clave se envían los siguientes paramentros (En  m
 
  w=clave
 
- r=getClave
+ r=clave
 
  tipoCedula=   fisico o juridico    fisico
  cedula=  Numero de Cedula    702320717
@@ -54,6 +54,8 @@ Para enviar a creación de la clave se envían los siguientes paramentros (En  m
  codigoSeguridad=  codigo de 8 numeros  07756342
 
  tipoDocumento=  FE ND NC TE CCE CPCE RCE  FE
+
+https://api-demo.crlibre.org/api.php?w=clave&r=clave&tipoCedula=fisico&cedula=702320717&situacion=normal&codigoPais=506&consecutivo=1522773402&codigoSeguridad=07756342&tipoDocumento=FE
 
 ![](https://preview.ibb.co/m2WhJy/13.png)
 
