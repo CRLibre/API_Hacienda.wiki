@@ -4,7 +4,7 @@ Para enviar a creación de la clave de Nota de Debito se envían los siguientes 
 
  w=clave
 
- r=getClave
+ r=clave
 
  tipoCedula=   fisico o juridico    fisico
  cedula=  Numero de Cedula    702320717
@@ -18,6 +18,8 @@ Para enviar a creación de la clave de Nota de Debito se envían los siguientes 
  codigoSeguridad=  codigo de 8 numeros  07756342
 
  tipoDocumento=  FE ND NC TE CCE CPCE RCE  ND
+
+https://api-demo.crlibre.org/api.php?w=clave&r=clave&tipoCedula=fisico&cedula=702320717&situacion=normal&codigoPais=506&consecutivo=1522773402&codigoSeguridad=07756342&tipoDocumento=ND
 
 ![](https://preview.ibb.co/ed42Jy/17.png)
 
