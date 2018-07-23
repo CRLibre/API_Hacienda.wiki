@@ -110,7 +110,7 @@ monto_total_impuesto:26 (d18,5  equivale a total_impuestos en FE)
 total_factura:200 (d18,5 equivale a total_comprobante en FE)
 
 
-https://api-demo.crlibre.org/api.php?w=genXML&r=gen_xml_mr&clave=12345678901234567890123456789012345678901234567890&numero_cedula_emisor=707770777&fecha_emision_doc=2018-05-13T15:30:00-06:00&mensaje=1&detalle_mensaje=ok&monto_total_impuesto=26&total_factura=200&numero_cedula_receptor=505550555&numero_consecutivo_receptor=12345678901234567890
+https://api-demo.crlibre.org/api.php?w=genXML&r=gen_xml_mr&clave=12345678901234567890123456789012345678901234567890&numero_cedula_emisor=707770777&fecha_emision_doc=2018-05-13T15:30:00-06:00&mensaje=3&detalle_mensaje=ok&monto_total_impuesto=26&total_factura=200&numero_cedula_receptor=505550555&numero_consecutivo_receptor=12345678901234567890
 
 
 ### Respuesta correcta
