@@ -12,7 +12,7 @@ Para enviar a creación de la clave de Nota de Debito se envían los siguientes 
 
  w=clave
 
- r=getClave
+ r=clave
 
  tipoCedula=   fisico o juridico    fisico
  cedula=  Numero de Cedula    702320717
@@ -29,12 +29,19 @@ Para enviar a creación de la clave de Nota de Debito se envían los siguientes 
 
 CCE | Confirmación Comprobante Electrónico
 
+https://api-demo.crlibre.org/api.php?w=clave&r=clave&tipoCedula=fisico&cedula=702320717&situacion=normal&codigoPais=506&consecutivo=000000001&codigoSeguridad=07756342&tipoDocumento=CCE
+
+
 ![](https://preview.ibb.co/m78Uyy/19.png)
 
 CPCE | Confirmación Parcial Comprobante Electrónico
 
+https://api-demo.crlibre.org/api.php?w=clave&r=clave&tipoCedula=fisico&cedula=702320717&situacion=normal&codigoPais=506&consecutivo=000000001&codigoSeguridad=07756342&tipoDocumento=CPCE
+
 ![](https://preview.ibb.co/dAHNJy/20.png)
 
 RCE | Rechazo Comprobante Electrónico
+
+https://api-demo.crlibre.org/api.php?w=clave&r=clave&tipoCedula=fisico&cedula=702320717&situacion=normal&codigoPais=506&consecutivo=000000001&codigoSeguridad=07756342&tipoDocumento=RCE
 
 ![](https://preview.ibb.co/i6tUyy/21.png)
