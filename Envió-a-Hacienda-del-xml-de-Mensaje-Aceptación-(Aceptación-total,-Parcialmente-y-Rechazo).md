@@ -142,5 +142,12 @@ token:  un token válido para hacer la consulta
 
 La respuesta nos va a devolver un ind-estado donde se refleja el estado del comprobante y además un respuesta-xml el cual viene en base64 y es obligatorio enviarlo al receptor jundo con el comprobante pdf y la factura XML. Por lo tanto, cuando se le envía al cliente la factura se deben enviar en total los 3 archivos.
 
+###Qué situaciones causan un rechazo del mensaje del receptor
+*Un documento firmado erróneamente
+*El numero_cedula_emisor no coincide con el emisor del documento que estamos respondiendo
+*Que traten de dar respuesta a un documento que nunca ha sido enviado a la plataforma de Hacienda
+*Que omitan el atributo monto_total_impuesto cuando el documento que responden si lo tiene presente
+*Que envie el atributo monto_total_impuesto cuando el documento que responden no lo tiene presente
+*El numero_consecutivo_receptor esta mal formado o bien, no hay coincidencia entre el valor de la posición 9 a 10 y el dato que se dispuso en Mensaje
 
 ![](https://preview.ibb.co/fFkyrJ/38.png)
