@@ -39,7 +39,7 @@ Este es un trabajo colaborativo en el cual múltiples individuos y organizacione
 * Firmado del xml Factura Electrónica
 * Firmado del xml Nota de Crédito
 * Firmado del xml Nota de Debito
-* Firmado del xml Mensaje de Aceptación (Pendiente solucionar error)
+* Firmado del xml Mensaje de Aceptación
 * Envió a Hacienda del xml de Factura Electrónica, Notas de Crédito, Notas de Debito
 * Envió a Hacienda del xml de Mensaje Aceptación (Aceptación total, Parcialmente y Rechazo)
 * Consulta de estado de los comprobantes
