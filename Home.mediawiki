@@ -30,17 +30,21 @@ Este es un trabajo colaborativo en el cual múltiples individuos y organizacione
 * Solicitud de Token
 * Solicitud de refrescar token
 * Creación de Clave para los XML de Factura Electrónica
+* Creación de Clave para Tiquete Electronico
 * Creación de Clave para Nota de Crédito
 * Creación de Clave para Nota de Débito
 * Creación de clave para Mensaje Aceptación (Aceptación total, Parcialmente y Rechazo)
 * Creación de xml Factura Electrónica
+* Creación de xml Tiquete Electronico
 * Creación de xml Nota de Crédito
 * Creación de xml Nota de Debito
 * Firmado del xml Factura Electrónica
+* Firmado del xml Tiquete Electronico
 * Firmado del xml Nota de Crédito
 * Firmado del xml Nota de Debito
 * Firmado del xml Mensaje de Aceptación
 * Envió a Hacienda del xml de Factura Electrónica, Notas de Crédito, Notas de Debito
+* Envió a Hacienda del xml de Tiquete Electronico
 * Envió a Hacienda del xml de Mensaje Aceptación (Aceptación total, Parcialmente y Rechazo)
 * Consulta de estado de los comprobantes
 
