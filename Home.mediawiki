@@ -41,11 +41,11 @@ Este es un trabajo colaborativo en el cual múltiples individuos y organizacione
 * Firmado del xml Factura Electrónica
 * Firmado del xml Tiquete Electronico
 * Firmado del xml Nota de Crédito
-* Firmado del xml Nota de Debito
+* Firmado del xml Nota de Débito
 * Firmado del xml Mensaje de Aceptación
-* Envió a Hacienda del xml de Factura Electrónica, Notas de Crédito, Notas de Debito
-* Envió a Hacienda del xml de Tiquete Electronico
-* Envió a Hacienda del xml de Mensaje Aceptación (Aceptación total, Parcialmente y Rechazo)
+* Envío a Hacienda del xml de Factura Electrónica, Notas de Crédito, Notas de Débito
+* Envío a Hacienda del xml de Tiquete Electrónico
+* Envío a Hacienda del xml de Mensaje Aceptación (Aceptación total, Parcialmente y Rechazo)
 * Consulta de estado de los comprobantes
 
 ''Invitación a colaborar: Corregir enlaces y formato de documentación''
