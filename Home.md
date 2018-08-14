@@ -32,7 +32,7 @@ Este es un trabajo colaborativo en el cual múltiples individuos y organizacione
 * [Creación de Clave para los XML de Factura Electrónica](https://github.com/CRLibre/API_Hacienda/wiki/Creaci%C3%B3n-de-Clave-para-los-XML-de-Factura-Electr%C3%B3nica)
 * Creación de Clave para Tiquete Electrónico
 * [Creación de Clave para Nota de Crédito](https://github.com/CRLibre/API_Hacienda/wiki/Creaci%C3%B3n-de-Clave-para-Nota-de-Cr%C3%A9dito)
-* Creación de Clave para Nota de Débito
+* [Creación de Clave para Nota de Débito](https://github.com/CRLibre/API_Hacienda/wiki/Creaci%C3%B3n-de-Clave-para-Nota-de-D%C3%A9bito)
 * Creación de clave para Mensaje Aceptación (Aceptación total, Parcialmente y Rechazo)
 * Creación de xml Factura Electrónica
 * Creación de xml Tiquete Electrónico
