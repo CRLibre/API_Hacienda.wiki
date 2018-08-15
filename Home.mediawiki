@@ -26,8 +26,7 @@ Este es un trabajo colaborativo en el cual múltiples individuos y organizacione
 * [[Login y Logout del API]]
 
 == Uso de los módulos del API ==
-* [[Upload del certificado o llave criptográfica|
-https://github.com/CRLibre/API_Hacienda/wiki/Upload-del-certificado-o-llave-criptogr%C3%A1fica]]
+* [[Upload del certificado o llave criptográfica]]
 * Solicitud de Token
 * Solicitud de refrescar token
 * [[Creación de Clave para los XML de Factura Electrónica|https://github.com/CRLibre/API_Hacienda/wiki/Creaci%C3%B3n-de-Clave-para-los-XML-de-Factura-Electr%C3%B3nica]]
