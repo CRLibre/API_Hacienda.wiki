@@ -20,6 +20,8 @@ La parte de username y password se estará modificando en las siguientes version
 
 Al enviar esto el Api responderá lo siguiente:
 
+![](https://camo.githubusercontent.com/cd30ffee1896e70ca7e824ea4a9111b5d5920fef/68747470733a2f2f707265766965772e6962622e636f2f6658424764792f382e706e67)
+
 ![](https://preview.ibb.co/iOijWJ/9.png)
 
 La sección del Access_Token es lo importante, ya que eso es lo que enviaremos a hacienda con el resto de información para el envío de los comprobantes y consultas.
