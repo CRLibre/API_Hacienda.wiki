@@ -37,7 +37,7 @@ Este es un trabajo colaborativo en el cual múltiples individuos y organizacione
 * [[Creación de xml Factura Electrónica|https://github.com/CRLibre/API_Hacienda/wiki/Creaci%C3%B3n-de-xml-Factura-Electr%C3%B3nica]]
 * Creación de xml Tiquete Electrónico
 * [[Creación de xml Nota de Crédito|https://github.com/CRLibre/API_Hacienda/wiki/Creaci%C3%B3n-de-xml-Nota-de-Cr%C3%A9dito]]
-* Creación de xml Nota de Débito
+* [[Creación de xml Nota de Débito|https://github.com/CRLibre/API_Hacienda/wiki/Creaci%C3%B3n-de-xml-Nota-de-Debito]]
 * Firmado del xml Factura Electrónica
 * Firmado del xml Tiquete Electrónico
 * Firmado del xml Nota de Crédito
@@ -45,7 +45,7 @@ Este es un trabajo colaborativo en el cual múltiples individuos y organizacione
 * Firmado del xml Mensaje de Aceptación
 * Envío a Hacienda del xml de Factura Electrónica, Notas de Crédito, Notas de Débito
 * Envío a Hacienda del xml de Tiquete Electrónico
-* Envío a Hacienda del xml de Mensaje Aceptación (Aceptación total, Parcialmente y Rechazo)
+* [[Envío a Hacienda del xml de Mensaje Aceptación (Aceptación total, Parcialmente y Rechazo)|https://github.com/CRLibre/API_Hacienda/wiki/Envi%C3%B3-a-Hacienda-del-xml-de-Mensaje-Aceptaci%C3%B3n-(Aceptaci%C3%B3n-total,-Parcialmente-y-Rechazo)]]
 * Consulta de estado de los comprobantes
 
 ''Invitación a colaborar: Corregir enlaces y formato de documentación''
