@@ -1,4 +1,4 @@
-ara firmar un XML se debe de hacer uso del Token del certificado, el cual subimos en la sección de Upload del certificado o llave criptográfica
+Para firmar un XML se debe de hacer uso del Token del certificado, el cual subimos en la sección de Upload del certificado o llave criptográfica
 
 Los parámetros a enviar para poder firmar un XML son los siguientes:
 
@@ -18,6 +18,6 @@ b337c43a00ec8b0ed9882375d56b270f es el código que obtuvimos al subir el certifi
 
 ![](https://preview.ibb.co/nqVL5d/32.png)
 
-El xml firmado viene en Base64, esto para que el parámetro se pase de una vez a envio a hacienda, la respuesta seria la siguiente:
+El xml firmado viene en Base64, esto para que el parámetro se pase de una vez a envío a hacienda, la respuesta sería la siguiente:
 
 ![](https://preview.ibb.co/dsvWBJ/33.png)
