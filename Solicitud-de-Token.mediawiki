@@ -16,11 +16,11 @@ password   Password de hacienda sambox o producción
 
 La parte de username y password se estará modificando en las siguientes versiones.
 
-[[File:https://preview.ibb.co/fXBGdy/8.png]]
+![](https://preview.ibb.co/fXBGdy/8.png)
 
 Al enviar esto el Api responderá lo siguiente:
 
-[[File:https://preview.ibb.co/iOijWJ/9.png]]
+![](https://preview.ibb.co/iOijWJ/9.png)
 
 La sección del Access_Token es lo importante, ya que eso es lo que enviaremos a hacienda con el resto de información para el envío de los comprobantes y consultas.
 
