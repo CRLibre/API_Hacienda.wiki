@@ -1,5 +1,3 @@
-# ## ### 
-***
 ### Creación de XML de Mensaje Receptor (Aceptación total, Parcialmente y Rechazo)
  Importante: Para entender cada uno de los elementos de este documento
 
