@@ -15,13 +15,12 @@ El objetivo de este proyecto es poder brindar a la comunidad de desarrolladores 
 Este es un trabajo colaborativo en el cual múltiples individuos y organizaciones hemos unido esfuerzos para hacer este proyecto una realidad, ésta documentación está en constante mejora y agradecemos toda colaboración por hacerla aún mejor, desde arreglar una falta ortográfica, corregir enlaces, hasta escribir un artículo completo.
 
 == Cómo iniciar ==
-* Instalación del API
-** Requerimientos Técnicos
-*** Php > 5.5.0
-*** MySQL o Mariadb
-*** Instalación librería curl
-*** Instalación php-xml
-** [[Instalación]]
+* Requerimientos Técnicos
+** Php > 5.5.0
+** MySQL o Mariadb
+** Instalación librería curl
+** Instalación php-xml
+* [[Instalación]]
 
 == Primeros Pasos ==
 * [[Primera petición al API]]
