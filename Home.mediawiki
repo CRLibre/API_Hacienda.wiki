@@ -16,7 +16,11 @@ Este es un trabajo colaborativo en el cual múltiples individuos y organizacione
 
 == Cómo iniciar ==
 * Instalación del API
-** [[Requerimientos Técnicos]]
+** Requerimientos Técnicos
+*** Php > 5.5.0
+*** MySQL o Mariadb
+*** Instalación librería curl
+*** Instalación php-xml
 ** [[Instalación]]
 
 == Primeros Pasos ==
