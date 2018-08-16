@@ -16,9 +16,15 @@ Nosotros recomendamos utilizar un sistema Linux o basado en Unix ya que en entor
 Una vez que agreguemos los valores correctos en el ‘settings.php’, y tengamos nuestras carpetas en los lugares que queremos, podemos proceder a probar el API.
 
 Un ejemplo de cómo se podría ver bajo un sistema Linux, sería algo como.
+
 Ubicación del ‘www’:
+
 /var/www/html/api.php
+
 Ubicación del ‘api’
+
 /var/www/api
+
 De esta manera la ubicación del api en el settings.php línea 38, se definiría como:
+
 $config['modules']['coreInstall'] = "../api/";
