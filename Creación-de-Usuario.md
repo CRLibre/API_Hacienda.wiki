@@ -1,5 +1,3 @@
-### Creación de Usuario
-
 La creación de usuarios se encuentra en el módulo llamado users este esta en `api/modules/users`
 
 Para ver las funciones que tiene el módulo basta con abrir el archivo `module.php`
