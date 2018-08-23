@@ -1,5 +1,3 @@
-## Uso de Módulos del API
-
 El uso del API es totalmente versátil para realizar peticiones de tipo POST o de tipo GET, en varios ejemplos de esta documentación usamos capturas de pantalla de [Postman](https://www.getpostman.com) o ejemplos de línea de comandos para mostrar el funcionamiento de los diferentes módulos.
 
 Los módulos del API se organizan en directorios, para los módulos de contribución se deben ubicar en la siguiente ruta `/api/contrib`
