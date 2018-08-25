@@ -1,6 +1,6 @@
 ## Login en el API
 
-Dado que el API utiliza 2 tipos de validación de usuarios ( `users_openAccess` o `users_loggedIn` ), en el caso de los módulos `users_openAccess` no se requiere un _sessionKey_ para ejecutarlos, pero en los que tienen `users_loggedIn` sí se requiere enviar al API una autenticación, por lo que en este paso le explicare la manera de obtener una.
+Dado que el API utiliza 2 tipos de validación de usuarios ( `users_openAccess` o `users_loggedIn` ), en el caso de los módulos `users_openAccess` no se requiere un _sessionKey_ para ejecutarlos, pero en los que tienen `users_loggedIn` sí se requiere enviar al API una autenticación, por lo que en este paso se explicará la manera de obtener una.
 
 Para ello se debe de interactuar con el módulo users pero el método que vamos a invocar será el `users_log_me_in`
 
