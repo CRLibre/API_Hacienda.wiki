@@ -1,8 +1,8 @@
 ### Creación de clave para Mensaje Aceptación (Aceptación total, Parcialmente y Rechazo)
 
-Para no hacer más larga la documentación, explicare aquí el tema de Aceptación total, parcial o de rechazo.
+Para no hacer más larga la documentación, se explicará aquí el tema de Aceptación total, parcial o de rechazo.
 
-La creación del XML del mensaje de Aceptación no implica que se cree una clave para el, lo que solicita es un numero consecutivo, ya que el xml que se genera lleva una clave de 50 caracteres, pero es la clave del documento que se está aceptando.
+La creación del XML del mensaje de Aceptación no implica que se cree una clave para él, lo que solicita es un número consecutivo, ya que el xml que se genera lleva una clave de 50 caracteres, pero es la clave del documento que se está aceptando.
 
 Entonces para crear el xml de mensaje de aceptación (total, parcial o rechazo) lo único que se requiere es la sección de consecutivo de la respuesta del API.
 
@@ -14,18 +14,19 @@ Para enviar a creación de la clave de Nota de Debito se envían los siguientes 
 
  r=clave
 
- tipoCedula=   fisico o juridico    fisico
- cedula=  Numero de Cedula    702320717
+ tipoCedula =  fisico o juridico    fisico
 
- codigoPais=  código del país    506
+ cedula =  Numero de Cedula  702320717
 
- consecutivo=  codigo de 10 numeros   1522773402
+ codigoPais =  código del país    506
 
- situacion=  nomal contingencia sininternet  normal
+ consecutivo =  codigo de 10 numeros   1522773402
 
- codigoSeguridad=  codigo de 8 numeros  07756342
+ situacion =  normal contingencia sin internet  normal
 
- tipoDocumento=  FE ND NC TE CCE CPCE RCE  Este puede ser CCE CPCE RCE
+ codigoSeguridad =  codigo de 8 numeros  07756342
+
+ tipoDocumento =  FE ND NC TE CCE CPCE RCE  Este puede ser CCE CPCE RCE
 
 CCE | Confirmación Comprobante Electrónico
 
