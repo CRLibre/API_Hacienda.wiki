@@ -20,6 +20,8 @@ recp_numeroIdentificacion:  Este el numero de cedula del emisor
 
 comprobanteXml:  Este es el xml firmado y en base64
 
+client_id: api-stag en modo de prueba y api-prod en modo de produccion
+
 ![](https://preview.ibb.co/h0cdrJ/34.png)
 
 La respuesta de Hacienda debe ser un 202, esto quiere decir que se recibió el xml, pero no explícitamente que fue aceptado, para verificar si fue aceptado debe realizar otra consulta.
