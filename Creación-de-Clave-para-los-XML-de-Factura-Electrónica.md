@@ -22,13 +22,11 @@ RCE  Rechazo Comprobante Electronico
 
 ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
 
- tipoCedula=   fisico o juridico
+ tipoCedula = fisico o juridico
 
 ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
 
-situacion=
-
-nomal   En el caso de que la situación se nomal
+situacion = normal   En el caso de que la situación se normal
 
 contingencia  En el caso de que se tenga que enviar una clave de contingencia
 
