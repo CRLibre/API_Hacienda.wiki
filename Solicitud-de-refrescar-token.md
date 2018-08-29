@@ -4,7 +4,7 @@ w = token
 
 r = refresh
 
-grant_type= refresh_token        Esto dunciona solo 36000s después de solicitar el token
+grant_type= refresh_token        Esto funciona solo 36000s después de solicitar el token
 
 client_id =api-stag  api-stag en sambox y api-prod para produccion
 
