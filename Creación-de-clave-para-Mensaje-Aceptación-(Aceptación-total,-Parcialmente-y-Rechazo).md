@@ -22,7 +22,7 @@ Para enviar a creación de la clave de Nota de Debito se envían los siguientes 
 
  consecutivo =  codigo de 10 numeros   1522773402
 
- situacion =  normal contingencia sin internet  normal
+ situacion =  normal contingencia sininternet  normal
 
  codigoSeguridad =  codigo de 8 numeros  07756342
 
