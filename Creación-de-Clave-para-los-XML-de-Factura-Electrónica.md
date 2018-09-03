@@ -45,11 +45,11 @@ Para enviar a creación de la clave se envían los siguientes paramentros (En  m
 
  codigoPais=  código del país    506
 
- consecutivo=  codigo de 10 numeros   1522773402
+ consecutivo=  codigo de 10 numeros   1522773402 (Numero de Factura)
 
  situacion=  nomal contingencia sininternet  normal
 
- codigoSeguridad=  codigo de 8 numeros  07756342
+ codigoSeguridad=  codigo de 8 numeros  07756342 (Numero aleatorio)
 
  tipoDocumento=  FE ND NC TE CCE CPCE RCE  FE
 
