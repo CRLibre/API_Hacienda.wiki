@@ -41,6 +41,7 @@ Para enviar a creación de la clave se envían los siguientes paramentros (En  m
  r=clave
 
  tipoCedula=   fisico o juridico    fisico
+
  cedula=  Numero de Cedula    702320717
 
  codigoPais=  código del país    506
