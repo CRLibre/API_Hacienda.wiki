@@ -17,8 +17,9 @@ fecha_emision: formato(yyyy-mm-ddT12:00:00-00:00)
 
 emisor_nombre: pepe
 
-emisor_tipo_indetif:01 /n
-emisor_num_identif:707770777
+emisor_tipo_indetif: 01 
+
+emisor_num_identif: 707770777
 
 nombre_comercial: pepe inc.
 
