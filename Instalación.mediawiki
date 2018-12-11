@@ -15,6 +15,13 @@ Nosotros recomendamos utilizar un sistema Linux o basado en Unix ya que en entor
 
 Una vez que agreguemos los valores correctos en el ‘settings.php’, y tengamos nuestras carpetas en los lugares que queremos, podemos proceder a probar el API.
 
+Para la configuración del parámetro
+```php
+$config['crypto']['key'] = "{cryptoKey}";
+```
+se debe realizar un llamado a la siguiente dirección: http://api-demo.crlibre.org/api.php?w=crypto&r=makeKey y sustituir {cryptoKey} por el resultado de ese llamado.
+
+
 Un ejemplo de cómo se podría ver bajo un sistema Linux, sería algo como.
 
 Ubicación del ‘www’:
