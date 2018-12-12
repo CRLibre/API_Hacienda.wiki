@@ -6,11 +6,11 @@ r = gettoken
 
 grant_type = password  para solicitar un token nuevo, mas adelante refresh_token
 
-client_id = api-stag  api-stag en sandbox y api-prod para producción
+client_id = "api-stag" en sandbox o "api-prod" para producción
 
-username=    usuario de hacienda sandbox o produccion
+username = usuario de hacienda sandbox o producción
 
-password   Password de hacienda sandbox o producción
+password = Password de hacienda sandbox o producción
 
 La parte de username y password se estará modificando en las siguientes versiones.
 
