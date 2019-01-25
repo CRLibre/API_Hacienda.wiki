@@ -40,7 +40,7 @@ Para enviar a creación de la clave se envían los siguientes paramentros (En  m
 
  r=clave
 
- tipoCedula=   fisico o juridico    fisico
+ tipoCedula=   fisico o juridico
 
  cedula=  Numero de Cedula    702320717
 
