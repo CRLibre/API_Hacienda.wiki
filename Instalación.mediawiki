@@ -2,7 +2,7 @@ Primeramente, hay que comprender la estructura o funcionamiento del API, ya que 
 
 En este caso, el API cuenta con los módulos para realizar las diferentes tareas necesarias para la conexión con el Ministerio de Hacienda, asimismo como lo necesario para formatear la información y realizar las solicitudes necesarias. Lo único que es necesario, es tener la información de cada documento para realizar los diferentes procedimientos.
 
-Es necesario identificar las 2 carpetas que estaremos utilizando. La primera es ‘www’, esta carpeta debe estar en una sección púbica de su servidor y es nuestra puerta de entrada a los diferentes módulos.
+Es necesario identificar las 2 carpetas que estaremos utilizando. La primera es ‘www’, esta carpeta debe estar en una sección pública de su servidor y es nuestra puerta de entrada a los diferentes módulos.
 
 Dentro de esta carpeta se encuentra un documento en Php que se llama api.php. A este documento es al que se le deben hacer las diferentes solicitudes, ya sean POST, GET o por terminal.
 
