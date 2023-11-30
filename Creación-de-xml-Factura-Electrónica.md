@@ -10,7 +10,7 @@ Los Datos son:
 * consecutivo : 00100001011522773408
 * fecha\_emision : 2018-05-13T15 : 30 : 00-06 : 00
 * emisor\_nombre : Walner Borbon
-* emisor\_tipo\_indetif : 01
+* emisor\_tipo\_identif : 01
 * emisor\_num\_identif : 702320717
 * nombre\_comercial : Walner Borbon
 * emisor\_provincia : 6
