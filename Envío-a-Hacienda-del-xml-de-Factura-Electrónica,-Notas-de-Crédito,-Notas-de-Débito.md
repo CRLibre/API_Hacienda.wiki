@@ -14,9 +14,9 @@ emi_tipoIdentificacion:   Esto es el tipo de cedula del emisor 01 fisico o 02 ju
 
 emi_numeroIdentificacion: Este el numero de cedula del emisor
 
-recp_tipoIdentificacion:  Esto es el tipo de cedula del emisor 01 fisico o 02 juridico
+recp_tipoIdentificacion:  Esto es el tipo de cedula del receptor 01 fisico o 02 juridico
 
-recp_numeroIdentificacion:  Este el numero de cedula del emisor
+recp_numeroIdentificacion:  Este el numero de cedula del receptor
 
 comprobanteXml:  Este es el xml firmado y en base64
 
