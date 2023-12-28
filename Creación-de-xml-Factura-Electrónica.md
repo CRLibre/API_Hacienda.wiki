@@ -7,6 +7,7 @@ Los Datos son:
 * w : genXML
 * r : gen\_xml\_fe
 * clave : 50613051800070232071700100001011522773408107756348
+* codigo_actividad: 725002
 * consecutivo : 00100001011522773408
 * fecha\_emision : 2018-05-13T15 : 30 : 00-06 : 00
 * emisor\_nombre : Walner Borbon
@@ -23,7 +24,7 @@ Los Datos son:
 * emisor\_cod\_pais\_fax : 506
 * emisor\_fax : 00000000
 * emisor\_email : walner1borbon@gmail.com
-* receptor\_nombre : Julian Subiros
+* receptor\_nombre\_comercial : Julian Subiros
 * receptor\_tipo\_identif : 01
 * receptor\_num\_identif : 114480790
 * receptor\_provincia : 6
@@ -37,7 +38,7 @@ Los Datos son:
 * receptor\_email : julisubiros@hotmail.com
 * condicion\_venta : 01
 * plazo\_credito : 0
-* medio\_pago : 01
+* medios\_pago : 01
 * cod\_moneda : CRC
 * tipo\_cambio : 564.48
 * total\_serv\_gravados : 0
@@ -45,7 +46,7 @@ Los Datos son:
 * total\_merc\_gravada : 0
 * total\_merc\_exenta : 0
 * total\_gravados : 0
-* total\_exentos : 200000
+* total\_exento : 200000
 * total\_ventas : 200000
 * total\_descuentos : 0
 * total\_ventas\_neta : 200000
