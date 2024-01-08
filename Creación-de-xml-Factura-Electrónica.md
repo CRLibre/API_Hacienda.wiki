@@ -13,7 +13,7 @@ Los Datos son:
 * emisor\_nombre : Walner Borbon
 * emisor\_tipo\_identif : 01
 * emisor\_num\_identif : 702320717
-* nombre\_comercial : Walner Borbon
+* emisor\_nombre\_comercial : Walner Borbon
 * emisor\_provincia : 6
 * emisor\_canton : 02
 * emisor\_distrito : 03
