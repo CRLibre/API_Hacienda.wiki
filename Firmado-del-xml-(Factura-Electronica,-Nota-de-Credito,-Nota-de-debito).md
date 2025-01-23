@@ -4,25 +4,22 @@ Para firmar un XML se debe de hacer uso del Token del certificado, el cual subim
 
 Los parámetros a enviar para poder firmar un XML son los siguientes:
 
-w= signXML
+`w= firmarXML`
 
-r= signFE
+`r= firmar`
 
-p12Url=                                 Este es el código que se obtiene al subir el certificado
+`p12Url=                                 Este es el código que se obtiene al subir el certificado`
 
-inXml=                                 Este debe ser el XML que se va a firmar, pero debe ir en base64
+`inXml=                                 Este debe ser el XML que se va a firmar, pero debe ir en base64`
 
-pinP12=                                Esta es la clave del certificado
+`pinP12=                                Esta es la clave del certificado`
 
-tipodoc=                         Tipo de documento igual puede ser FE
 
 b337c43a00ec8b0ed9882375d56b270f es el código que obtuvimos al subir el certificado.
 
-![](https://preview.ibb.co/j4X05d/26.png)
-
 El xml firmado viene en Base64, esto para que el parámetro se pase de una vez a envio a hacienda, la respuesta seria la siguiente:
 
-![](https://preview.ibb.co/gFY7kd/27.png)
+![](https://i.ibb.co/BNZ84vr/Screenshot-2025-01-22-at-5-16-36-PM.jpg)
 
 ### Firmado del xml Nota de Crédito
 
