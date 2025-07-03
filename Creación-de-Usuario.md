@@ -12,11 +12,10 @@ Para crear un usuario se debe enviar los siguientes parámetros:
 * `about=` Esta es una información extra del usuario
 * `country=` Esta es información de Ubicación
 * `pwd=` Esta es la contraseña para el usuario
-* `type=` Este es el tipo de usuario
 
 ## Ejemplo
 
-[http://api-demo.crlibre.org/api.php?w=users&amp;r=users\_register&amp;fullName=Walner%20Borbon&amp;userName=walner1borbon&amp;email=walner1borbon@gmail.com&amp;about=otro%20Usuaruio&amp;country=CR&amp;pwd=123&amp;type=1](http://api-demo.crlibre.org/api.php?w=users&amp;r=users_register&amp;fullName=Walner%20Borbon&amp;userName=walner1borbon&amp;email=walner1borbon@gmail.com&amp;about=otro%20Usuaruio&amp;country=CR&amp;pwd=123&amp;type=1)
+[http://api-demo.crlibre.org/api.php?w=users&amp;r=users\_register&amp;fullName=Walner%20Borbon&amp;userName=walner1borbon&amp;email=walner1borbon@gmail.com&amp;about=otro%20Usuaruio&amp;country=CR&amp;pwd=123&amp;type=1](http://api-demo.crlibre.org/api.php?w=users&amp;r=users_register&amp;fullName=Walner%20Borbon&amp;userName=walner1borbon&amp;email=walner1borbon@gmail.com&amp;about=otro%20Usuaruio&amp;country=CR&amp;pwd=123)
 
 ![](https://preview.ibb.co/fBHdrJ/2.png)
 
