@@ -54,7 +54,11 @@ Para enviar a creación de la clave se envían los siguientes paramentros (En  m
 
  tipoDocumento=  FE ND NC TE CCE CPCE RCE  FE
 
-https://api-demo.crlibre.org/api.php?w=clave&r=clave&tipoCedula=fisico&cedula=702320717&situacion=normal&codigoPais=506&consecutivo=1522773402&codigoSeguridad=07756342&tipoDocumento=FE
+ terminal= código de 5 números 00001 (número de terminal)
+
+ sucursal= código de 3 números 001 (número de sucursal)
+
+https://api-demo.crlibre.org/api.php?w=clave&r=clave&tipoCedula=fisico&cedula=702320717&situacion=normal&codigoPais=506&consecutivo=1522773402&codigoSeguridad=07756342&tipoDocumento=FE&terminal=00001&sucursal=001
 
 ![](https://preview.ibb.co/m2WhJy/13.png)
 
