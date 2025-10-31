@@ -41,11 +41,7 @@ Este es un trabajo colaborativo en el cual múltiples individuos y organizacione
 * Creación de xml Tiquete Electrónico
 * [[Creación de xml Nota de Crédito|https://github.com/CRLibre/API_Hacienda/wiki/Creaci%C3%B3n-de-xml-Nota-de-Cr%C3%A9dito]]
 * [[Creación de xml Nota de Débito|https://github.com/CRLibre/API_Hacienda/wiki/Creaci%C3%B3n-de-xml-Nota-de-Debito]]
-* [[Firmado del xml Factura Electrónica]]
-* Firmado del xml Tiquete Electrónico
-* [[Firmado del xml Nota de Crédito]]
-* [[Firmado del xml Nota de Débito]]
-* [[Firmado del xml Mensaje de Aceptación]]
+* [[Firmado del xml (Factura Electronica, Nota de Credito, Nota de debito)]]
 * [[Envío a Hacienda del xml de Factura Electrónica, Notas de Crédito, Notas de Débito]]
 * Envío a Hacienda del xml de Tiquete Electrónico
 * [[Envío a Hacienda del xml de Mensaje Aceptación (Aceptación total, Parcialmente y Rechazo)]]
