@@ -1,135 +1,55 @@
-### Firmado del xml Factura Electrónica
+### Firmado del XML (Factura Electrónica, Nota de Crédito, Nota de Débito)
 
 Para firmar un XML se debe de hacer uso del Token del certificado, el cual subimos en la sección de Upload del certificado o llave criptográfica
 
 Los parámetros a enviar para poder firmar un XML son los siguientes:
 
-`w= firmarXML`
+`w`: `firmarXML`
 
-`r= firmar`
+`r`: `firmar`
 
-`p12Url=                                 Este es el código que se obtiene al subir el certificado`
+`p12Url`: Este es el código que se obtiene al subir el certificado
 
-`inXml=                                 Este debe ser el XML que se va a firmar, pero debe ir en base64`
+`inXml`: Este debe ser el XML que se va a firmar, pero debe ir en base64
 
-`pinP12=                                Esta es la clave del certificado`
-
+`pinP12`: Esta es la clave del certificado
 
 b337c43a00ec8b0ed9882375d56b270f es el código que obtuvimos al subir el certificado.
 
-El xml firmado viene en Base64, esto para que el parámetro se pase de una vez a envio a hacienda, la respuesta seria la siguiente:
+El XML firmado viene en Base64, esto para que el parámetro se pase de una vez a envío a hacienda, la respuesta sería la siguiente:
 
 ![](https://i.ibb.co/BNZ84vr/Screenshot-2025-01-22-at-5-16-36-PM.jpg)
 
-### Firmado del xml Nota de Crédito
+### Envío a Hacienda del XML de Factura Electrónica, Nota de Crédito, Nota de Débito
 
-Para firmar un XML se debe de hacer uso del Token del certificado, el cual subimos en la sección de Upload del certificado o llave criptográfica
+Para realizar un envío de XML debo enviar al API los siguientes campos:
 
-Los parámetros a enviar para poder firmar un XML son los siguientes:
+`w`: `send`
 
-w= signXML
+`r`: `json`
 
-r= signFE
+`token`: El token debe solicitarse antes, no puede estar vencido
 
-p12Url=                                 Este es el código que se obtiene al subir el certificado
+`clave`: Esta es la clave del XML que vamos a enviar
 
-inXml=                                 Este debe ser el XML que se va a firmar, pero debe ir en base64
+`fecha`: La fecha debe ser la del XML
 
-pinP12=                                Esta es la clave del certificado
+`emi_tipoIdentificacion`: Esto es el tipo de cédula del emisor (01 físico o 02 jurídico)
 
-tipodoc=                         Tipo de documento igual puede ser NC
+`emi_numeroIdentificacion`: Este el número de cédula del emisor
 
-b337c43a00ec8b0ed9882375d56b270f es el código que obtuvimos al subir el certificado.
+`recp_tipoIdentificacion`: Esto es el tipo de cédula del emisor (01 físico o 02 jurídico)
 
-![](https://preview.ibb.co/fjoUyy/28.png)
+`recp_numeroIdentificacion`: Este el número de cédula del emisor
 
-El xml firmado viene en Base64, esto para que el parámetro se pase de una vez a envio a hacienda, la respuesta seria la siguiente:
-
-![](https://preview.ibb.co/g2jPWJ/29.png)
-
-### Firmado del xml Nota de Debito
-
-Para firmar un XML se debe de hacer uso del Token del certificado, el cual subimos en la sección de Upload del certificado o llave criptográfica
-
-Los parámetros a enviar para poder firmar un XML son los siguientes:
-
-w= signXML
-
-r= signFE
-
-p12Url=                                 Este es el código que se obtiene al subir el certificado
-
-inXml=                                 Este debe ser el XML que se va a firmar, pero debe ir en base64
-
-pinP12=                                Esta es la clave del certificado
-
-tipodoc=                         Tipo de documento igual puede ser ND
-
-b337c43a00ec8b0ed9882375d56b270f es el código que obtuvimos al subir el certificado.
-
-![](https://preview.ibb.co/b2a9yy/30.png)
-
-El xml firmado viene en Base64, esto para que el parámetro se pase de una vez a envio a hacienda, la respuesta seria la siguiente:
-
-![](https://preview.ibb.co/bvQnkd/31.png)
-
-### Firmado del xml Mensaje de Aceptación (Pendiente solucionar error)
-
-Para firmar un XML se debe de hacer uso del Token del certificado, el cual subimos en la sección de Upload del certificado o llave criptográfica
-
-Los parámetros a enviar para poder firmar un XML son los siguientes:
-
-w= signXML
-
-r= signFE
-
-p12Url=                                 Este es el código que se obtiene al subir el certificado
-
-inXml=                                 Este debe ser el XML que se va a firmar, pero debe ir en base64
-
-pinP12=                                Esta es la clave del certificado
-
-tipodoc=                         Tipo de documento igual puede ser CCE CPCE RCE
-
-b337c43a00ec8b0ed9882375d56b270f es el código que obtuvimos al subir el certificado
-
-![](https://preview.ibb.co/nqVL5d/32.png)
-
-El xml firmado viene en Base64, esto para que el parámetro se pase de una vez a envio a hacienda, la respuesta seria la siguiente:
-
-
-![](https://preview.ibb.co/dsvWBJ/33.png)
-
-### Envió a Hacienda del xml de Factura Electrónica, Notas de Credito, Notas de Debito
-
-Para realizar un envio de xml debo enviar al API los siguientes campos:
-
-w:send
-
-r:json
-
-token:  el token debe solicitarse antes,  no puede ser vencido
-
-clave:  Esta es la clave del xml que vamos a enviar
-
- fecha:  La fecha debe ser la del XML
-
-emi\_tipoIdentificacion:   Esto es el tipo de cedula del emisor 01 fisico o 02 juridico
-
-emi\_numeroIdentificacion: Este el numero de cedula del emisor
-
-recp\_tipoIdentificacion:  Esto es el tipo de cedula del emisor 01 fisico o 02 juridico
-
-recp\_numeroIdentificacion:  Este el numero de cedula del emisor
-
-comprobanteXml:  Este es el xml firmado y en base64
+`comprobanteXml`: Este es el XML firmado y en base64
 
 ![](https://preview.ibb.co/h0cdrJ/34.png)
 
-La respuesta de Hacienda debe ser un 202, esto quiere decir que se recibió el xml, pero no explícitamente que fue aceptado, para verificar si fue aceptado debe realizar otra consulta.
+La respuesta de Hacienda debe ser un 202, esto quiere decir que se recibió el XML, pero no explícitamente que fue aceptado, para verificar si fue aceptado debe realizar otra consulta.
 
 ![](https://preview.ibb.co/jBYJrJ/35.png)
 
-En caso de no ser asi hacienda responde un 403, la descripción del error lo pueden encontrar en text, ahí se describe la razón del error, normalmente es por un token ya vencido o por que la clave ya fue recibida, en este ejemplo dice al final error: Key not authorized eso es porque mi token ya se vencio.
+En caso de no ser así, Hacienda responde un 403. La descripción del error lo pueden encontrar en text, ahí se describe la razón del error, que normalmente es por un token ya vencido o por que la clave ya fue recibida. En este ejemplo dice al final "error: Key not authorized", eso es porque mi token ya se venció.
 
 ![](https://preview.ibb.co/cGfbdy/36.png)
