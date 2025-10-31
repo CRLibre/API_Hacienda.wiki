@@ -16,7 +16,7 @@ Este es un trabajo colaborativo en el cual múltiples individuos y organizacione
 
 == Cómo iniciar ==
 * Requerimientos Técnicos
-** Php > 5.5.0
+** Php > 7.4.0
 ** MySQL o Mariadb
 ** Instalación librería curl
 ** Instalación php-xml
