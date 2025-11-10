@@ -7,7 +7,8 @@ Los Datos son:
 * w : genXML
 * r : gen\_xml\_fe
 * clave : 50613051800070232071700100001011522773408107756348
-* codigo_actividad: 725002
+* codigo_actividad_emisor: 725002
+* proveedor_sistemas: 702320717
 * consecutivo : 00100001011522773408
 * fecha\_emision : 2018-05-13T15 : 30 : 00-06 : 00
 * emisor\_nombre : Walner Borbon
@@ -24,13 +25,14 @@ Los Datos son:
 * emisor\_cod\_pais\_fax : 506
 * emisor\_fax : 00000000
 * emisor\_email : walner1borbon@gmail.com
+* receptor_nombre: Julian Subiros
 * receptor\_nombre\_comercial : Julian Subiros
 * receptor\_tipo\_identif : 01
 * receptor\_num\_identif : 114480790
 * receptor\_provincia : 6
 * receptor\_canton : 02
 * receptor\_distrito : 03
-* receptor\_barrio : 01
+* receptor\_barrio : xxxxxx
 * receptor\_cod\_pais\_tel : 506
 * receptor\_tel : 84922891
 * receptor\_cod\_pais\_fax : 506
