@@ -14,12 +14,15 @@ El objetivo de este proyecto es poder brindar a la comunidad de desarrolladores 
 
 Este es un trabajo colaborativo en el cual múltiples individuos y organizaciones hemos unido esfuerzos para hacer este proyecto una realidad, ésta documentación está en constante mejora y agradecemos toda colaboración por hacerla aún mejor, desde arreglar una falta ortográfica, corregir enlaces, hasta escribir un artículo completo.
 
+== Versión actual del API ==
+
+El API genera comprobantes electrónicos conforme al esquema '''v4.4''' de Hacienda. Si viene de una versión anterior, consulte la guía de [[Actualización a v4.4]].
+
 == Cómo iniciar ==
 * Requerimientos Técnicos
-** Php > 7.4.0
-** MySQL o Mariadb
-** Instalación librería curl
-** Instalación php-xml
+** PHP >= 7.4.0 (extensiones: curl, xml, openssl, mysqli)
+** MySQL o MariaDB
+** Ver detalles en [[Instalación de los paquetes necesarios]]
 * [[Instalación]]
 
 == Primeros Pasos ==
@@ -37,10 +40,11 @@ Este es un trabajo colaborativo en el cual múltiples individuos y organizacione
 * [[Creación de Clave para Nota de Crédito|https://github.com/CRLibre/API_Hacienda/wiki/Creaci%C3%B3n-de-Clave-para-Nota-de-Cr%C3%A9dito]]
 * [[Creación de Clave para Nota de Débito|https://github.com/CRLibre/API_Hacienda/wiki/Creaci%C3%B3n-de-Clave-para-Nota-de-D%C3%A9bito]]
 * [[Creación de clave para Mensaje Aceptación (Aceptación total, Parcialmente y Rechazo)|https://github.com/CRLibre/API_Hacienda/wiki/Creaci%C3%B3n-de-clave-para-Mensaje-Aceptaci%C3%B3n-(Aceptaci%C3%B3n-total,-Parcialmente-y-Rechazo)]]
-* [[Creación de xml Factura Electrónica|https://github.com/CRLibre/API_Hacienda/wiki/Creaci%C3%B3n-de-xml-Factura-Electr%C3%B3nica]]
-* Creación de xml Tiquete Electrónico
-* [[Creación de xml Nota de Crédito|https://github.com/CRLibre/API_Hacienda/wiki/Creaci%C3%B3n-de-xml-Nota-de-Cr%C3%A9dito]]
-* [[Creación de xml Nota de Débito|https://github.com/CRLibre/API_Hacienda/wiki/Creaci%C3%B3n-de-xml-Nota-de-Debito]]
+* [[Creación de xml Factura Electrónica|https://github.com/CRLibre/API_Hacienda/wiki/Creaci%C3%B3n-de-xml-Factura-Electr%C3%B3nica]] (v4.4)
+* Creación de xml Tiquete Electrónico (`gen_xml_te`)
+* [[Creación de xml Nota de Crédito|https://github.com/CRLibre/API_Hacienda/wiki/Creaci%C3%B3n-de-xml-Nota-de-Cr%C3%A9dito]] (v4.4)
+* [[Creación de xml Nota de Débito|https://github.com/CRLibre/API_Hacienda/wiki/Creaci%C3%B3n-de-xml-Nota-de-Debito]] (v4.4)
+* Factura Electrónica de Compra (`gen_xml_fec`) y Factura de Exportación (`gen_xml_fee`)
 * [[Firmado del xml (Factura Electronica, Nota de Credito, Nota de debito)]]
 * [[Envío a Hacienda del xml de Factura Electrónica, Notas de Crédito, Notas de Débito]]
 * Envío a Hacienda del xml de Tiquete Electrónico

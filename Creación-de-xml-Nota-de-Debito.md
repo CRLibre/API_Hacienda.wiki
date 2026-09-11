@@ -1,160 +1,118 @@
-### Creación de XML para notas de débito
- Importante: Para entender cada uno de los elementos de este documento
+### Creación de xml Nota de Débito (v4.4)
 
-**Se recomienda leer la documentación respectiva del ministerio de hacienda CR.**
+Genera un XML de Nota de Débito conforme al esquema v4.4 de Hacienda.
 
-**Ejemplo de una solicitud para notas de débito**
+**Módulo:** `w=genXML` · **Ruta:** `r=gen_xml_nd`
 
-w:genXML
+La respuesta incluye `clave` y `xml` (XML sin firmar, codificado en base64).
 
-r:gen_xml_nd
+Para conocer los cambios respecto a versiones anteriores, consulte [[Actualización a v4.4]].
 
-clave:[Creación de Clave para los XML de Factura Electrónica](https://github.com/CRLibre/API_Hacienda/wiki/Creaci%C3%B3n-de-Clave-para-los-XML-de-Factura-Electr%C3%B3nica)
+#### Diferencias respecto a Factura Electrónica
 
-consecutivo: (tambien es el link de creación de clave) [Creación de Clave para los XML de Factura Electrónica](https://github.com/CRLibre/API_Hacienda/wiki/Creaci%C3%B3n-de-Clave-para-los-XML-de-Factura-Electr%C3%B3nica)
+* El receptor es **opcional**. Para omitirlo, envíe `omitir_receptor=true`.
+* `informacion_referencia` es **requerido** (reemplaza los antiguos parámetros `infoRefeTipoDoc`, `infoRefeNumero`, etc.).
 
-fecha_emision: formato(yyyy-mm-ddT12:00:00-00:00)
+Los parámetros y estructuras JSON son equivalentes a [[Creación de xml Nota de Crédito]].
 
-emisor_nombre: pepe
+#### Parámetros requeridos
 
-emisor_tipo_indetif: 01 
+| Parámetro | Descripción |
+|-----------|-------------|
+| `clave` | Clave de 50 dígitos (ver [[Creación de Clave para Nota de Débito]]) |
+| `proveedor_sistemas` | Identificación del proveedor de sistemas |
+| `codigo_actividad_emisor` | Código de actividad económica del emisor (6 dígitos) |
+| `consecutivo` | Número consecutivo de 20 dígitos |
+| `fecha_emision` | Formato `YYYY-MM-DDThh:mm:ss` |
+| `emisor_nombre`, `emisor_tipo_identif`, `emisor_num_identif` | Datos del emisor |
+| `emisor_provincia`, `emisor_canton`, `emisor_distrito`, `emisor_otras_senas`, `emisor_email` | Ubicación y contacto del emisor |
+| `condicion_venta` | Código de condición de venta |
+| `medios_pago` | Arreglo JSON de medios de pago |
+| `cod_moneda`, `tipo_cambio` | Moneda y tipo de cambio |
+| `total_ventas`, `total_ventas_neta`, `total_comprobante` | Totales |
+| `detalles` | Arreglo JSON de líneas de detalle |
+| `informacion_referencia` | Arreglo JSON con referencia al documento original |
 
-emisor_num_identif: 707770777
+#### Estructura de `informacion_referencia`
 
-nombre_comercial: pepe inc.
-
-emisor_provincia:6
-
-emisor_canton:02
-
-emisor_distrito:03
-
-emisor_barrio:01
-
-emisor_otras_senas: Frente a la escuela
-
-emisor_cod_pais_tel:506
-
-emisor_tel:77777777
-
-emisor_cod_pais_fax:506
-
-emisor_fax:00000000
-
-emisor_email:pepe@pepeinc.com
-
-receptor_nombre:pablo
-
-receptor_tipo_identif:01
-
-receptor_num_identif:909990997
-
-receptor_provincia:6
-
-receptor_canton:02
-
-receptor_distrito:03
-
-receptor_barrio:01
-
-receptor_cod_pais_tel:506
-
-receptor_tel:84922891
-
-receptor_cod_pais_fax:506
-
-receptor_fax:00000000
-
-receptor_email:pablo@hotmail.com
-
-condicion_venta:01
-
-plazo_credito:0
-
-medio_pago:01
-
-cod_moneda:CRC
-
-tipo_cambio:564.48
-
-total_serv_gravados:0
-
-total_serv_exentos:200000
-
-total_merc_gravada:0
-
-total_merc_exenta:0
-
-total_gravados:0
-
-total_exentos:200000
-
-total_ventas:200000
-
-total_descuentos:0
-
-total_ventas_neta:200000
-
-total_impuestos:0
-
-total_comprobante:200000
-
-otros:Muchas gracias
-
-++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
-```javascript
-detalles:`{
-      "1":[
-      "1",
-      "Sp",
-      "Honorarios",
-      "100000",
-      "100000",
-      "100000",
-      "100000",
-      "1000",
-      "Pronto pago",
-      {/*nodo de impuestos*/
-         "0":[
-            "01",/*Código*/
-            "13",/*tarifa*/
-            "1300"/*monto*/
-         ],
-         "1":[
-            "01",
-            "13",
-            "1300"
-         ]
-      }
-   ],
-   "2":[
-      "1",
-      "Sp",
-      "Honorarios",
-      "100000",
-      "100000",
-      "100000",
-      "100000"
-   ]
-}`
+```json
+[
+  {
+    "tipoDoc": "01",
+    "numero": "50620032400020536006000100001010000000017100000017",
+    "fechaEmision": "2023-10-01T12:00:00",
+    "codigo": "03",
+    "razon": "Cargo adicional por servicio"
+  }
+]
 ```
 
-++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+#### Estructura mínima de `detalles`
 
-infoRefeTipoDoc:01
+```json
+[
+  {
+    "codigoCABYS": "0111100000100",
+    "cantidad": 1,
+    "unidadMedida": "Sp",
+    "detalle": "Honorarios",
+    "precioUnitario": 100000.00,
+    "montoTotal": 100000.00,
+    "subTotal": 100000.00,
+    "impuestoAsumidoEmisorFabrica": 0.00,
+    "impuestoNeto": 13000.00,
+    "montoTotalLinea": 113000.00,
+    "impuesto": [
+      {"codigo": "01", "codigoTarifa": "08", "tarifa": 13.00, "monto": 13000.00}
+    ]
+  }
+]
+```
 
-infoRefeNumero:00015051800070232071700100001011522773426107756366
+#### Ejemplo POST
 
-infoRefeFechaEmision:2018-05-15T16:00:00-06:00
+```bash
+curl --request POST \
+  --url https://api-demo.crlibre.org/api.php \
+  --header "Content-Type: application/x-www-form-urlencoded" \
+  --data-urlencode "w=genXML" \
+  --data-urlencode "r=gen_xml_nd" \
+  --data-urlencode "clave=50620032400310123456700100001010000000017100000017" \
+  --data-urlencode "proveedor_sistemas=ProveedorXYZ" \
+  --data-urlencode "codigo_actividad_emisor=401002" \
+  --data-urlencode "consecutivo=00100001010000000017" \
+  --data-urlencode "fecha_emision=2024-02-07T12:00:00" \
+  --data-urlencode "emisor_nombre=Empresa XYZ" \
+  --data-urlencode "emisor_tipo_identif=01" \
+  --data-urlencode "emisor_num_identif=3101234567" \
+  --data-urlencode "emisor_provincia=3" \
+  --data-urlencode "emisor_canton=01" \
+  --data-urlencode "emisor_distrito=01" \
+  --data-urlencode "emisor_otras_senas=Direccion de prueba" \
+  --data-urlencode "emisor_email=empresa@example.com" \
+  --data-urlencode "receptor_nombre=Cliente ABC" \
+  --data-urlencode "receptor_tipo_identif=02" \
+  --data-urlencode "receptor_num_identif=206540123" \
+  --data-urlencode "condicion_venta=01" \
+  --data-urlencode 'medios_pago=[{"tipoMedioPago":"01","totalMedioPago":113000.00}]' \
+  --data-urlencode "cod_moneda=CRC" \
+  --data-urlencode "tipo_cambio=1.00" \
+  --data-urlencode "total_ventas=100000.00" \
+  --data-urlencode "total_ventas_neta=100000.00" \
+  --data-urlencode "total_comprobante=113000.00" \
+  --data-urlencode 'informacion_referencia=[{"tipoDoc":"01","numero":"50620032400020536006000100001010000000017100000017","fechaEmision":"2023-10-01T12:00:00","codigo":"03","razon":"Cargo adicional por servicio"}]' \
+  --data-urlencode 'detalles=[{"codigoCABYS":"0111100000100","cantidad":1,"unidadMedida":"Sp","detalle":"Honorarios","precioUnitario":100000.00,"montoTotal":100000.00,"subTotal":100000.00,"impuestoAsumidoEmisorFabrica":0.00,"impuestoNeto":13000.00,"montoTotalLinea":113000.00,"impuesto":[{"codigo":"01","codigoTarifa":"08","tarifa":13.00,"monto":13000.00}]}]'
+```
 
-infoRefeCodigo:03
+#### Respuesta
 
-infoRefeRazon:Falta de informacion
+```json
+{
+  "resp": {
+    "clave": "50620032400310123456700100001010000000017100000017",
+    "xml": "PD94bWwgdmVyc2lvbj0iMS4wIi..."
+  }
+}
+```
 
-
-## Respuesta correcta
-
-``{
-    "resp": {
-        "clave": "00019051800070232071700100001011522773437107756377",
-        "xml": "PD94bWwgdmVyc2lvbiA9ICIxLjAiIGVuY29kaW5nID0gInV0Zi04IgogICAgICAgID8+CjxOb3RhQ ...``
+El XML retornado está en base64 y sin firmar. El siguiente paso es [[Firmado del xml (Factura Electronica, Nota de Credito, Nota de debito)]].

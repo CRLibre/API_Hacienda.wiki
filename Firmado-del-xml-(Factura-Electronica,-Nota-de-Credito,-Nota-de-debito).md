@@ -1,6 +1,8 @@
 ### Firmado del XML (Factura Electrónica, Nota de Crédito, Nota de Débito)
 
-Para firmar un XML se debe de hacer uso del Token del certificado, el cual subimos en la sección de Upload del certificado o llave criptográfica
+> **Nota v4.4:** El módulo `firmarXML` solo soporta comprobantes con esquema v4.4. Los XML generados con versiones anteriores ya no pueden firmarse con este módulo. Asegúrese de generar el XML con las rutas `gen_xml_fe`, `gen_xml_nc` o `gen_xml_nd` actualizadas (ver [[Actualización a v4.4]]).
+
+Para firmar un XML se debe de hacer uso del certificado, el cual subimos en la sección de [[Upload del certificado o llave criptográfica]]
 
 Los parámetros a enviar para poder firmar un XML son los siguientes:
 

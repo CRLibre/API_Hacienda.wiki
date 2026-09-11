@@ -2,36 +2,65 @@ Primeramente, hay que comprender la estructura o funcionamiento del API, ya que 
 
 En este caso, el API cuenta con los módulos para realizar las diferentes tareas necesarias para la conexión con el Ministerio de Hacienda, asimismo como lo necesario para formatear la información y realizar las solicitudes necesarias. Lo único que es necesario, es tener la información de cada documento para realizar los diferentes procedimientos.
 
-Es necesario identificar las 2 carpetas que estaremos utilizando. La primera es ‘www’, esta carpeta debe estar en una sección pública de su servidor y es nuestra puerta de entrada a los diferentes módulos.
+Es necesario identificar las 2 carpetas que estaremos utilizando. La primera es '''www''', esta carpeta debe estar en una sección pública de su servidor y es nuestra puerta de entrada a los diferentes módulos.
 
-Dentro de esta carpeta se encuentra un documento en Php que se llama api.php. A este documento es al que se le deben hacer las diferentes solicitudes, ya sean POST, GET o por terminal.
-
-Adicional se encuentra otro documento ‘settings.php’, en este se debe ingresar la configuración de la conexión a la base de datos y la ubicación de en donde se encuentra la segunda carpeta contigua a ‘www’, la cual tiene como nombre ‘api’.
+Dentro de esta carpeta se encuentra un documento en PHP que se llama api.php. A este documento es al que se le deben hacer las diferentes solicitudes, ya sean POST, GET o por terminal.
 
 ===¿Por qué está separado en 2 secciones?===
-La idea de esto es que el ‘www’ esté en una sección pública, y el resto del API con nuestros módulos, se encuentre en una sección en donde no sea abierto o accesible de manera pública. Esto nos brinda seguridad adicional en caso de que haya intromisión dentro del servidor y los documentos del API se encuentren resguardados por la seguridad del servidor o bien, de su sistema operativo. 
+La idea de esto es que el '''www''' esté en una sección pública, y el resto del API con nuestros módulos, se encuentre en una sección en donde no sea abierto o accesible de manera pública. Esto nos brinda seguridad adicional en caso de que haya intromisión dentro del servidor y los documentos del API se encuentren resguardados por la seguridad del servidor o bien, de su sistema operativo.
 
 Nosotros recomendamos utilizar un sistema Linux o basado en Unix ya que en entornos de servidores web son más ligeros, pero de igual manera se ha probado en IIS y el funcionamiento es óptimo.
 
-Una vez que agreguemos los valores correctos en el ‘settings.php’, y tengamos nuestras carpetas en los lugares que queremos, podemos proceder a probar el API.
+===Configuración mediante archivo .env===
 
-Para la configuración del parámetro
-```php
-$config['crypto']['key'] = "{cryptoKey}";
+A partir de la versión v4.4, la configuración del API se realiza mediante un archivo '''.env''' ubicado en la raíz del proyecto (al mismo nivel que las carpetas '''www''' y '''api'''). El archivo '''www/settings.php''' lee automáticamente las variables de este archivo.
+
+Cree el archivo '''.env''' con los siguientes valores:
+
 ```
-se debe realizar un llamado a la siguiente dirección: http://api-demo.crlibre.org/api.php?w=crypto&r=makeKey y sustituir {cryptoKey} por el resultado de ese llamado.
+DB_NAME=nombre_de_su_base_de_datos
+DB_PASSWORD=contraseña_de_la_base_de_datos
+DB_USERNAME=usuario_de_la_base_de_datos
+DB_HOST=localhost
+cryptoKey=clave_generada_por_el_api
+core_install=/ruta/completa/al/api/
+core_siteName=Mi API CRLibre
+core_host=mi-dominio.com
+boot_alert=false
+log_errors=false
+sessionLifetime=3600
+```
 
+Para generar el valor de '''cryptoKey''', realice un llamado a:
 
-Un ejemplo de cómo se podría ver bajo un sistema Linux, sería algo como.
+`http://su-dominio.com/api.php?w=crypto&r=makeKey`
 
-Ubicación del ‘www’:
+y sustituya el valor en el archivo '''.env'''.
 
-/var/www/html/api.php
+'''Importante:''' La ruta '''core_install''' debe finalizar con barra diagonal (`/`).
 
-Ubicación del ‘api’
+===Ejemplo de ubicación de carpetas===
 
-/var/www/api
+Bajo un sistema Linux, la estructura podría verse así:
 
-De esta manera la ubicación del api en el settings.php línea 38, se definiría como:
+Ubicación del '''www''':
 
-$config['modules']['coreInstall'] = "../api/";
+`/var/www/html/api.php`
+
+Ubicación del '''api''':
+
+`/var/www/api`
+
+En el archivo '''.env''':
+
+```
+core_install=/var/www/api/
+```
+
+===Base de datos===
+
+Una vez configurado el '''.env''', importe el esquema de base de datos según [[Instalación de Base de Datos]].
+
+===Siguiente paso===
+
+Con las carpetas en su lugar y el '''.env''' configurado, puede probar el API con [[Primera petición al API]].

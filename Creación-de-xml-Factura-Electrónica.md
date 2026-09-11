@@ -1,79 +1,145 @@
-### Creación de xml Factura Electrónica
+### Creación de xml Factura Electrónica (v4.4)
 
-Para generar un XML de Factura electrónica se requieren varios datos, dejaremos aquí abajo los datos que vamos a usar, todos son requeridos, así que no se debe omitir ninguno.
+Genera un XML de Factura Electrónica conforme al esquema v4.4 de Hacienda.
 
-Los Datos son:
+**Módulo:** `w=genXML` · **Ruta:** `r=gen_xml_fe`
 
-* w : genXML
-* r : gen\_xml\_fe
-* clave : 50613051800070232071700100001011522773408107756348
-* codigo_actividad_emisor: 725002
-* proveedor_sistemas: 702320717
-* consecutivo : 00100001011522773408
-* fecha\_emision : 2018-05-13T15 : 30 : 00-06 : 00
-* emisor\_nombre : Walner Borbon
-* emisor\_tipo\_identif : 01
-* emisor\_num\_identif : 702320717
-* emisor\_nombre\_comercial : Walner Borbon
-* emisor\_provincia : 6
-* emisor\_canton : 02
-* emisor\_distrito : 03
-* emisor\_barrio : 01
-* emisor\_otras\_senas : Frente a la escuela
-* emisor\_cod\_pais\_tel : 506
-* emisor\_tel : 64206205
-* emisor\_cod\_pais\_fax : 506
-* emisor\_fax : 00000000
-* emisor\_email : walner1borbon@gmail.com
-* receptor_nombre: Julian Subiros
-* receptor\_nombre\_comercial : Julian Subiros
-* receptor\_tipo\_identif : 01
-* receptor\_num\_identif : 114480790
-* receptor\_provincia : 6
-* receptor\_canton : 02
-* receptor\_distrito : 03
-* receptor\_barrio : xxxxxx
-* receptor\_cod\_pais\_tel : 506
-* receptor\_tel : 84922891
-* receptor\_cod\_pais\_fax : 506
-* receptor\_fax : 00000000
-* receptor\_email : julisubiros@hotmail.com
-* condicion\_venta : 01
-* plazo\_credito : 0
-* medios\_pago : 01
-* cod\_moneda : CRC
-* tipo\_cambio : 564.48
-* total\_serv\_gravados : 0
-* total\_serv\_exentos : 200000
-* total\_merc\_gravada : 0
-* total\_merc\_exenta : 0
-* total\_gravados : 0
-* total\_exento : 200000
-* total\_ventas : 200000
-* total\_descuentos : 0
-* total\_ventas\_neta : 200000
-* total\_impuestos : 0
-* total\_comprobante : 200000
-* otros : Muchas gracias
-* detalles : {&quot;1&quot; :  {&quot;cantidad&quot; : &quot;1&quot;,&quot;unidadMedida&quot; : &quot;Sp&quot;,&quot;detalle&quot; : &quot;Impresora&quot;,&quot;precioUnitario&quot; : &quot;10000&quot;,&quot;montoTotal&quot; : &quot;10000&quot;,&quot;subtotal&quot; : &quot;9900&quot;,&quot;montoTotalLinea&quot; : &quot;9900&quot;,&quot;montoDescuento&quot; : &quot;100&quot;,&quot;naturalezaDescuento&quot; : &quot;Pronto pago\&quot;},
-&quot;2&quot; : {&quot;cantidad&quot; : &quot;1&quot;,&quot;unidadMedida&quot; : &quot;Unid&quot;,&quot;detalle&quot; : &quot;producto&quot;,&quot;precioUnitario&quot; :  &quot;10000&quot;,&quot;montoTotal&quot; : &quot;10000&quot;,&quot;subtotal&quot; : &quot;10000&quot;,&quot;montoTotalLinea&quot; : &quot;11170&quot;,&quot;impuesto&quot; : {&quot;1&quot; :  {&quot;codigo&quot; : &quot;01&quot;,&quot;tarifa&quot; : &quot;11.7&quot;,&quot;monto&quot; : &quot;1170&quot;}}}}
+La respuesta incluye `clave` y `xml` (XML sin firmar, codificado en base64). El XML debe firmarse antes de enviarse a Hacienda.
 
+Para conocer los cambios respecto a versiones anteriores, consulte [[Actualización a v4.4]].
 
-![](https://preview.ibb.co/hDe2Jy/22.png)
-![](https://preview.ibb.co/mLL9yy/23.png)
-![](https://preview.ibb.co/hNvbdy/24.png)
+#### Parámetros requeridos
 
-Llamada Get:
+| Parámetro | Descripción |
+|-----------|-------------|
+| `clave` | Clave de 50 dígitos (ver [[Creación de Clave para los XML de Factura Electrónica]]) |
+| `proveedor_sistemas` | Identificación del proveedor de sistemas |
+| `codigo_actividad_emisor` | Código de actividad económica del emisor (6 dígitos) |
+| `consecutivo` | Número consecutivo de 20 dígitos |
+| `fecha_emision` | Formato `YYYY-MM-DDThh:mm:ss` (ej. `2024-02-07T12:00:00`) |
+| `emisor_nombre` | Nombre del emisor |
+| `emisor_tipo_identif` | Tipo de identificación del emisor (`01` física, `02` jurídica, etc.) |
+| `emisor_num_identif` | Número de identificación del emisor |
+| `emisor_provincia`, `emisor_canton`, `emisor_distrito` | Ubicación del emisor |
+| `emisor_otras_senas` | Otras señas del emisor |
+| `emisor_email` | Correo del emisor |
+| `receptor_nombre` | Nombre del receptor |
+| `receptor_tipo_identif` | Tipo de identificación del receptor |
+| `receptor_num_identif` | Número de identificación del receptor |
+| `condicion_venta` | Código de condición de venta |
+| `medios_pago` | Arreglo JSON de medios de pago (ver abajo) |
+| `cod_moneda` | Código de moneda (ej. `CRC`, `USD`) |
+| `tipo_cambio` | Tipo de cambio |
+| `total_ventas` | Total de ventas |
+| `total_ventas_neta` | Total de ventas netas |
+| `total_comprobante` | Total del comprobante |
+| `detalles` | Arreglo JSON de líneas de detalle (ver abajo) |
 
-https://api-demo.crlibre.org/api.php?w=genXML&r=gen_xml_fe&clave=50613051800070232071700100001011522773408107756348&consecutivo=00100001011522773408&fecha_emision=2018-05-13T15:30:00-06:00&emisor_nombre=Walner%20Borbon&emisor_tipo_indetif=01&emisor_num_identif=702320717&nombre_comercial=Walner%20Borbon&emisor_provincia=6&emisor_canton=02&emisor_distrito=03&emisor_barrio=01&emisor_otras_senas=Frente%20a%20la%20escuela&emisor_cod_pais_tel=506&emisor_tel=64206205&emisor_cod_pais_fax=506&emisor_fax=00000000&emisor_email=walner1borbon@gmail.com&receptor_nombre=Julian%20Subiros&receptor_tipo_identif=01&receptor_num_identif=114480790&receptor_provincia=6&receptor_canton=02&receptor_distrito=03&receptor_barrio=01&receptor_cod_pais_tel=506&receptor_tel=84922891&receptor_cod_pais_fax=506&receptor_fax=00000000&receptor_email=julisubiros@hotmail.com&condicion_venta=01&plazo_credito=0&medio_pago=01&cod_moneda=CRC&tipo_cambio=564.48&total_serv_gravados=0&total_serv_exentos=200000&total_merc_gravada=0&total_merc_exenta=0&total_gravados=0&total_exentos=200000&total_ventas=200000&total_descuentos=0&total_ventas_neta=200000&total_impuestos=0&total_comprobante=200000&otros=Muchas%20gracias&detalles={\%221\%22:%20{\%22cantidad\%22:\%221\%22,\%22unidadMedida\%22:\%22Sp\%22,\%22detalle\%22:\%22Impresora\%22,\%22precioUnitario\%22:\%2210000\%22,\%22montoTotal\%22:\%2210000\%22,\%22subtotal\%22:\%229900\%22,\%22montoTotalLinea\%22:\%229900\%22,\%22montoDescuento\%22:\%22100\%22,\%22naturalezaDescuento\%22:\%22Pronto%20pago\%22},\%222\%22:{\%22cantidad\%22:\%221\%22,\%22unidadMedida\%22:\%22Unid\%22,\%22detalle\%22:\%22producto\%22,\%22precioUnitario\%22:\%2210000\%22,\%22montoTotal\%22:\%2210000\%22,\%22subtotal\%22:\%2210000\%22,\%22montoTotalLinea\%22:\%2211170\%22,\%22impuesto\%22:{\%221\%22:%20{\%22codigo\%22:\%2201\%22,\%22tarifa\%22:\%2211.7\%22,\%22monto\%22:\%221170\%22}}}}
+#### Parámetros opcionales destacados
 
-Llamada POST:
+| Parámetro | Descripción |
+|-----------|-------------|
+| `codigo_actividad_receptor` | Código de actividad del receptor (6 dígitos) |
+| `emisor_nombre_comercial` | Nombre comercial del emisor |
+| `emisor_barrio` | Barrio del emisor |
+| `emisor_cod_pais_tel`, `emisor_tel` | Teléfono del emisor |
+| `receptor_nombre_comercial` | Nombre comercial del receptor |
+| `receptor_provincia`, `receptor_canton`, `receptor_distrito`, `receptor_barrio`, `receptor_otras_senas` | Ubicación del receptor |
+| `receptor_otras_senas_extranjero` | Dirección en el extranjero (máx. 300 caracteres) |
+| `receptor_cod_pais_tel`, `receptor_tel`, `receptor_email` | Contacto del receptor |
+| `registrofiscal8707` | Registro fiscal 8707 del emisor |
+| `condicion_venta_otros` | Descripción cuando `condicion_venta` es `99` |
+| `plazo_credito` | Plazo de crédito en días (por defecto `0`) |
+| `total_serv_gravados`, `total_serv_exentos`, `total_serv_exonerados`, `total_serv_no_sujeto` | Totales de servicios |
+| `total_merc_gravada`, `total_merc_exenta`, `total_merc_exonerada`, `total_merc_no_sujeta` | Totales de mercancías |
+| `total_gravados`, `total_exento`, `total_exonerado`, `total_no_sujeto` | Totales generales |
+| `total_descuentos` | Total de descuentos |
+| `totalDesgloseImpuesto` | Desglose de impuestos (arreglo JSON) |
+| `total_impuestos` | Total de impuestos |
+| `total_impuestos_asumidos_fabrica` | Impuestos asumidos por emisor/fabricante |
+| `totalIVADevuelto` | IVA devuelto (por defecto `0`) |
+| `totalOtrosCargos` | Total de otros cargos |
+| `otros` | Información adicional (objeto JSON) |
+| `informacion_referencia` | Referencias a otros documentos (arreglo JSON, opcional en FE) |
+| `otrosCargos` | Cargos adicionales (arreglo JSON, máx. 15) |
 
-curl --request POST  --url https://api-demo.crlibre.org/api.php   --header "Content-Type: application/x-www-form-urlencoded"   --data "w=genXML&r=gen_xml_fe&clave=50613051800070232071700100001011522773408107756348&consecutivo=00100001011522773408&fecha_emision=2018-05-13T15:30:00-06:00&emisor_nombre=Walner Borbon&emisor_tipo_indetif=01&emisor_num_identif=702320717&nombre_comercial=Walner Borbon&emisor_provincia=6&emisor_canton=02&emisor_distrito=03&emisor_barrio=01&emisor_otras_senas=Frente a la escuela&emisor_cod_pais_tel=506&emisor_tel=64206205&emisor_cod_pais_fax=506&emisor_fax=00000000&emisor_email=walner1borbon@gmail.com&receptor_nombre=Julian Subiros&receptor_tipo_identif=01&receptor_num_identif=114480790&receptor_provincia=6&receptor_canton=02&receptor_distrito=03&receptor_barrio=01&receptor_cod_pais_tel=506&receptor_tel=84922891&receptor_cod_pais_fax=506&receptor_fax=00000000&receptor_email=julisubiros@hotmail.com&condicion_venta=01&plazo_credito=0&medio_pago=01&cod_moneda=CRC&tipo_cambio=564.48&total_serv_gravados=0&total_serv_exentos=200000&total_merc_gravada=0&total_merc_exenta=0&total_gravados=0&total_exentos=200000&total_ventas=200000&total_descuentos=0&total_ventas_neta=200000&total_impuestos=0&total_comprobante=200000&otros=Muchas gracias&detalles={\"1\": {\"cantidad\":\"1\",\"unidadMedida\":\"Sp\",\"detalle\":\"Impresora\",\"precioUnitario\":\"10000\",\"montoTotal\":\"10000\",\"subtotal\":\"9900\",\"montoTotalLinea\":\"9900\",\"montoDescuento\":\"100\",\"naturalezaDescuento\":\"Pronto pago\"},\"2\":{\"cantidad\":\"1\",\"unidadMedida\":\"Unid\",\"detalle\":\"producto\",\"precioUnitario\":\"10000\",\"montoTotal\":\"10000\",\"subtotal\":\"10000\",\"montoTotalLinea\":\"11170\",\"impuesto\":{\"1\": {\"codigo\":\"01\",\"tarifa\":\"11.7\",\"monto\":\"1170\"}}}}
+#### Estructura de `medios_pago`
 
+```json
+[
+  {"tipoMedioPago": "01", "totalMedioPago": 1000.00}
+]
+```
 
-La respuesta del API será clave y xml, pero ese xml está sin firmar y en base64
+Hasta 4 medios de pago. Si `tipoMedioPago` es `99`, incluir `medioPagoOtros`.
 
-Por lo que deberá luego ser firmado.
+#### Estructura mínima de `detalles`
 
-![](https://preview.ibb.co/gaePWJ/25.png)
+```json
+[
+  {
+    "codigoCABYS": "0111100000100",
+    "cantidad": 1,
+    "unidadMedida": "Unid",
+    "detalle": "Producto de ejemplo",
+    "precioUnitario": 100.00,
+    "montoTotal": 100.00,
+    "subTotal": 100.00,
+    "impuestoAsumidoEmisorFabrica": 0.00,
+    "impuestoNeto": 13.00,
+    "montoTotalLinea": 113.00,
+    "impuesto": [
+      {"codigo": "01", "codigoTarifa": "08", "tarifa": 13.00, "monto": 13.00}
+    ]
+  }
+]
+```
+
+Cada línea admite campos adicionales: `codigoComercial`, `descuento`, `detalleSurtido`, `baseImponible`, `IVACobradoFabrica`, `exoneracion` dentro de `impuesto`, entre otros.
+
+#### Ejemplo POST
+
+```bash
+curl --request POST \
+  --url https://api-demo.crlibre.org/api.php \
+  --header "Content-Type: application/x-www-form-urlencoded" \
+  --data-urlencode "w=genXML" \
+  --data-urlencode "r=gen_xml_fe" \
+  --data-urlencode "clave=50620032400310123456700100001010000000017100000017" \
+  --data-urlencode "proveedor_sistemas=ProveedorXYZ" \
+  --data-urlencode "codigo_actividad_emisor=401002" \
+  --data-urlencode "consecutivo=00100001010000000017" \
+  --data-urlencode "fecha_emision=2024-02-07T12:00:00" \
+  --data-urlencode "emisor_nombre=Empresa XYZ" \
+  --data-urlencode "emisor_tipo_identif=01" \
+  --data-urlencode "emisor_num_identif=3101234567" \
+  --data-urlencode "emisor_provincia=3" \
+  --data-urlencode "emisor_canton=01" \
+  --data-urlencode "emisor_distrito=01" \
+  --data-urlencode "emisor_otras_senas=Direccion de prueba" \
+  --data-urlencode "emisor_email=empresa@example.com" \
+  --data-urlencode "receptor_nombre=Cliente ABC" \
+  --data-urlencode "receptor_tipo_identif=02" \
+  --data-urlencode "receptor_num_identif=206540123" \
+  --data-urlencode "condicion_venta=01" \
+  --data-urlencode 'medios_pago=[{"tipoMedioPago":"01","totalMedioPago":1000.00}]' \
+  --data-urlencode "cod_moneda=CRC" \
+  --data-urlencode "tipo_cambio=1.00" \
+  --data-urlencode "total_ventas=1000.00" \
+  --data-urlencode "total_ventas_neta=1000.00" \
+  --data-urlencode "total_comprobante=1000.00" \
+  --data-urlencode 'detalles=[{"codigoCABYS":"0111100000100","cantidad":1,"unidadMedida":"Unid","detalle":"Producto","precioUnitario":100.00,"montoTotal":100.00,"subTotal":100.00,"impuestoAsumidoEmisorFabrica":0.00,"impuestoNeto":13.00,"montoTotalLinea":113.00,"impuesto":[{"codigo":"01","codigoTarifa":"08","tarifa":13.00,"monto":13.00}]}]'
+```
+
+#### Respuesta
+
+```json
+{
+  "resp": {
+    "clave": "50620032400310123456700100001010000000017100000017",
+    "xml": "PD94bWwgdmVyc2lvbj0iMS4wIi..."
+  }
+}
+```
+
+El XML retornado está en base64 y sin firmar. El siguiente paso es [[Firmado del xml (Factura Electronica, Nota de Credito, Nota de debito)]].
